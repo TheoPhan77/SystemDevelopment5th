@@ -107,6 +107,56 @@ class TestAddition:
         # Assert
         assert result == pytest.approx(expected)
 
+    def test_add_max_value(self):
+        """Test adding at the exact maximum value."""
+        # Arrange
+        calc = Calculator()
+        a = 1000000
+        b = 0
+        expected = 1000000
+
+        # Act
+        result = calc.add(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_add_min_value(self):
+        """Test adding at the exact minimum value."""
+        # Arrange
+        calc = Calculator()
+        a = -1000000
+        b = 0
+        expected = -1000000
+
+        # Act
+        result = calc.add(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_add_first_param_out_of_range(self):
+        """Test adding with the first parameter out of range."""
+        # Arrange
+        calc = Calculator()
+        a = 1000001
+        b = 1
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.add(a, b)
+
+    def test_add_second_param_out_of_range(self):
+        """Test adding with the second parameter out of range."""
+        # Arrange
+        calc = Calculator()
+        a = 1
+        b = -1000001
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.add(a, b)
+
 
 class TestSubtraction:
     """Tests for the subtract method."""
@@ -114,6 +164,123 @@ class TestSubtraction:
     def test_subtract_positive_numbers(self):
         """Test subtracting positive numbers."""
         # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 8
+        b = 2
+        expected = 6
+
+        # Act
+        result = calc.subtract(a,b)
+
+        # Assert
+        assert result == expected
+
+    def test_subtract_negative_numbers(self):
+        """Test subtracting two negative numbers."""
+        # Arrange
+        calc = Calculator()
+        a = -8
+        b = -2
+        expected = -6
+
+        # Act
+        result = calc.subtract(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_subtract_positive_and_negative(self):
+        """Test subtracting positive and negative numbers."""
+        # Arrange
+        calc = Calculator()
+        a = 8
+        b = -2
+        expected = 10
+
+        # Act
+        result = calc.subtract(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_subtract_negative_and_positive(self):
+        """Test subtracting negative and positive numbers."""
+        # Arrange
+        calc = Calculator()
+        a = -8
+        b = 2
+        expected = -10
+
+        # Act
+        result = calc.subtract(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_subtract_positive_with_zero(self):
+        """Test subtracting positive number with zero."""
+        # Arrange
+        calc = Calculator()
+        a = 8
+        b = 0
+        expected = 8
+
+        # Act
+        result = calc.subtract(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_subtract_zero_with_positive(self):
+        """Test subtracting zero with positive number."""
+        # Arrange
+        calc = Calculator()
+        a = 0
+        b = 2
+        expected = -2
+
+        # Act
+        result = calc.subtract(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_subtract_floats(self):
+        """Test subtracting floating point numbers."""
+        # Arrange
+        calc = Calculator()
+        a = 8.5
+        b = 2.7
+        expected = 5.8
+
+        # Act
+        result = calc.subtract(a, b)
+
+        # Assert
+        assert result == pytest.approx(expected)
+
+    def test_subtract_first_param_out_of_range(self):
+        """Test subtracting with the first parameter out of range."""
+        # Arrange
+        calc = Calculator()
+        a =  1000001
+        b = 1
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.subtract(a, b)
+
+    def test_subtract_second_param_out_of_range(self):
+        """Test subtracting with the second parameter out of range."""
+        # Arrange
+        calc = Calculator()
+        a = 1
+        b = -1000001
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.subtract(a, b)
 
 
 class TestMultiplication:
@@ -122,6 +289,109 @@ class TestMultiplication:
     def test_multiply_positive_numbers(self):
         """Test multiplying positive numbers."""
         # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 9
+        b = 4
+        expected = 36
+
+        # Act
+        result = calc.multiply(a,b)
+
+        # Assert
+        assert result == expected
+
+    def test_multiply_negative_numbers(self):
+        """Test multiplying two negative numbers."""
+        # Arrange
+        calc = Calculator()
+        a = -9
+        b = -4
+        expected = 36
+
+        # Act
+        result = calc.multiply(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_multiply_positive_and_negative(self):
+        """Test multiplying positive and negative numbers."""
+        # Arrange
+        calc = Calculator()
+        a = 9
+        b = -4
+        expected = -36
+
+        # Act
+        result = calc.multiply(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_multiply_negative_and_positive(self):
+        """Test multiplying negative and positive numbers."""
+        # Arrange
+        calc = Calculator()
+        a = -9
+        b = 4
+        expected = -36
+
+        # Act
+        result = calc.multiply(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_multiply_positive_with_zero(self):
+        """Test multiplying positive number with zero."""
+        # Arrange
+        calc = Calculator()
+        a = 9
+        b = 0
+        expected = 0
+
+        # Act
+        result = calc.multiply(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_multiply_zero_with_positive(self):
+        """Test multiply zero with positive number."""
+        # Arrange
+        calc = Calculator()
+        a = 0
+        b = 4
+        expected = 0
+
+        # Act
+        result = calc.multiply(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_multiply_first_param_out_of_range(self):
+        """Test multiplying with the first parameter out of range."""
+        # Arrange
+        calc = Calculator()
+        a = 1000001
+        b = 1
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.multiply(a, b)
+
+    def test_multiply_second_param_out_of_range(self):
+        """Test multiplying with the second parameter out of range."""
+        # Arrange
+        calc = Calculator()
+        a = 1
+        b = -1000001
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.multiply(a, b)
 
 
 class TestDivision:
@@ -130,6 +400,89 @@ class TestDivision:
     def test_divide_positive_numbers(self):
         """Test dividing positive numbers."""
         # TODO: Implement
+        # Arrange
+        calc = Calculator()
+        a = 20
+        b = 4
+        expected = 5
 
+        # Act
+        result = calc.divide(a,b)
 
+        # Assert
+        assert result == expected
 
+    def test_divide_negative_numbers(self):
+        """Test dividing by negative numbers."""
+        # Arrange
+        calc = Calculator()
+        a = -20
+        b = -4
+        expected = 5
+
+        # Act
+        result = calc.divide(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_divide_positive_and_negative(self):
+        """Test dividing a positive number by a negative number."""
+        # Arrange
+        calc = Calculator()
+        a = 20
+        b = -4
+        expected = -5
+
+        # Act
+        result = calc.divide(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_divide_negative_and_positive(self):
+        """Test dividing a negative number by a positive number."""
+        # Arrange
+        calc = Calculator()
+        a = -20
+        b = 4
+        expected = -5
+
+        # Act
+        result = calc.divide(a, b)
+
+        # Assert
+        assert result == expected
+
+    def test_divide_by_zero(self):
+        """Test dividing by zero raises ValueError"""
+        # Arrange
+        calc = Calculator()
+        a = 20
+        b = 0
+
+        # Act & Assert
+        with pytest.raises(ValueError):
+            calc.divide(a,b)
+
+    def test_divide_first_param_out_of_range(self):
+        """Test dividing with the first parameter out of range."""
+        # Arrange
+        calc = Calculator()
+        a = 1000001
+        b = 1
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.divide(a, b)
+
+    def test_divide_second_param_out_of_range(self):
+        """Test dividing with the second parameter out of range."""
+        # Arrange
+        calc = Calculator()
+        a = 1
+        b = -1000001
+
+        # Act & Assert
+        with pytest.raises(InvalidInputException):
+            calc.divide(a, b)
