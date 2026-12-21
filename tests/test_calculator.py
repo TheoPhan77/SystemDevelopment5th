@@ -171,7 +171,7 @@ class TestSubtraction:
         expected = 6
 
         # Act
-        result = calc.subtract(a,b)
+        result = calc.subtract(a, b)
 
         # Assert
         assert result == expected
@@ -264,7 +264,7 @@ class TestSubtraction:
         """Test subtracting with the first parameter out of range."""
         # Arrange
         calc = Calculator()
-        a =  1000001
+        a = 1000001
         b = 1
 
         # Act & Assert
@@ -296,7 +296,7 @@ class TestMultiplication:
         expected = 36
 
         # Act
-        result = calc.multiply(a,b)
+        result = calc.multiply(a, b)
 
         # Assert
         assert result == expected
@@ -407,7 +407,7 @@ class TestDivision:
         expected = 5
 
         # Act
-        result = calc.divide(a,b)
+        result = calc.divide(a, b)
 
         # Assert
         assert result == expected
@@ -463,7 +463,7 @@ class TestDivision:
 
         # Act & Assert
         with pytest.raises(ValueError):
-            calc.divide(a,b)
+            calc.divide(a, b)
 
     def test_divide_first_param_out_of_range(self):
         """Test dividing with the first parameter out of range."""
